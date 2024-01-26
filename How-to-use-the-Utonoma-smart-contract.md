@@ -3,10 +3,12 @@ Guide on how to use all the methods that the smart contract exposes:
 ### constructor(uint256 initialSupply)
 Sets the owner of the contract to be the message sender and grants him a determined number of tokens given by the initial supply (the number of decimal places on the token are 18). This method can only be called during the contract deployment.
 
+
 ### upload(bytes32 contentHash, bytes32 metadataHash, ContentTypes contentType) returns(Identifier)
 Writes the content and metadata hashes in a content library given by the content type. Returns the identifier to retrieve it. Remember that the required type for content and metadata hashes it’s bytes32, so it’s necessary to convert the original information, in most cases, a string. The correct execution of this method will count as a user interaction for the MAU calculation.
 For users with strikes they will have to pay an extra fee for uploading content, check the calculateFeeForUsersWithStrikes method to find the amount of it.
 When the execution is ending the “uploaded” event will be emitted.
+
 
 ### getContentById(Identifier memory id) returns(Content)
 Receives the identifier of the content that wants to be retrieved, the return is all the information about the content (check “Content” in the glossary to know the expected format).
