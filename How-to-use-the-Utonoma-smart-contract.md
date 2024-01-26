@@ -4,26 +4,26 @@ Guide on how to use all the methods that the smart contract exposes:
 Sets the owner of the contract to be the message sender and grants him a determined number of tokens given by the initial supply (the number of decimal places on the token are 18). This method can only be called during the contract deployment.
 
 
-### upload(bytes32 contentHash, bytes32 metadataHash, ContentTypes contentType) returns(Identifier)
+## upload(bytes32 contentHash, bytes32 metadataHash, ContentTypes contentType) returns(Identifier)
 Writes the content and metadata hashes in a content library given by the content type. Returns the identifier to retrieve it. Remember that the required type for content and metadata hashes it’s bytes32, so it’s necessary to convert the original information, in most cases, a string. The correct execution of this method will count as a user interaction for the MAU calculation.
 For users with strikes they will have to pay an extra fee for uploading content, check the calculateFeeForUsersWithStrikes method to find the amount of it.
 When the execution is ending the “uploaded” event will be emitted.
 
 
-### getContentById(Identifier memory id) returns(Content)
+## getContentById(Identifier memory id) returns(Content)
 Receives the identifier of the content that wants to be retrieved, the return is all the information about the content (check “Content” in the glossary to know the expected format).
 In case that the content doesn’t exist it will return an error saying “Out of index”.
 
-### currentPeriodMAU() returns(uint256)
-Gets the MAU for the current period, remember that  for the first month it’s the MAU for the current month, on the second month it will be the MAU of the first month, for the third month it will be the MAU of the second month, and so on.
+## currentPeriodMAU() returns(uint256)
+Gets the MAU for the current period, remember that, for the first month, it’s the MAU for the current month; on the second month, it will be the MAU of the first month; for the third month, it will be the MAU of the second month, and so on.
 
-### deletion(Identifier id)
+## deletion(Identifier id)
 Validates if the content provided in the identifier should be eliminated, if so, it will delete it, add a strike to the owner and emit the deleted event.
 
-### historicMAUData() returns(uint256[])
+## historicMAUData() returns(uint256[])
 Returns an array containing the MAU for each 30 days period elapsed since the deployment of the contract.
 
-### calculateFee(uint256 usersNumber) returns(uint256)
+## calculateFee(uint256 usersNumber) returns(uint256)
 Calculates the current fee (only some operations require to pay a fee, like and dislike are some examples) the return it’s the number of tokens to pay as fee (remember that the token has 18 digits). Calculator it’s done by the formula: $C\frac{B}{n^{2}}$ ; where C is the commission constant, B is the base reward and n is the MAU
 
 ### calculateFeeForUsersWithStrikes(uint64 numberOfStrikes, uint256 usersNumber) returns(uint256)
