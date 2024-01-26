@@ -1,6 +1,6 @@
 Guide on how to use all the methods that the smart contract exposes:
 
-### constructor(uint256 initialSupply)
+## constructor(uint256 initialSupply)
 Sets the owner of the contract to be the message sender and grants him a determined number of tokens given by the initial supply (the number of decimal places on the token are 18). This method can only be called during the contract deployment.
 
 
