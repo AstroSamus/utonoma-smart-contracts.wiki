@@ -3,16 +3,16 @@ The address of the account that deploys the contract
 
 **Content.**
 In the context of information already stored in the Utonoma contract, it’s a set of data regarding a piece of content that includes the following:
-*         address contentOwner;
-*         bytes32 contentHash;
-*         bytes32 metadataHash;
-*         uint64 likes;
-*         uint64 dislikes;
-*         uint64 harvestedLikes;
-*         uint256[] replyingTo;
-*         uint8[] replyingToContentType;
-*         uint256[] repliedBy;
-*         uint8[] repliedByContentType;
+>          address contentOwner;
+>          bytes32 contentHash;
+>          bytes32 metadataHash;
+>          uint64 likes;
+>          uint64 dislikes;
+>          uint64 harvestedLikes;
+>          uint256[] replyingTo;
+>          uint8[] replyingToContentType;
+>          uint256[] repliedBy;
+>          uint8[] repliedByContentType;
 
 **Content hash.**
 A CID in the IPFS network
