@@ -48,7 +48,7 @@ Tuple given by the index of the content and the content library where it’s sto
 **MAU.**
 Acronym for monthly active users.
 
-**Commission constant. **
+**Commission constant.**
 It’s a fixed value that contains the ratio of commission charged to users for certain actions to avoid spam or fraud. Its value is 1.333333333333333333.
 
 **Base reward.**
